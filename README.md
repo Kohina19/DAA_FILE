@@ -159,6 +159,59 @@ Lakshmangarh, Rajasthan
     <td>Directed and Weighted Graph</td>
     <td><a href="#program-19-Directed-and-Weighted-Graph">Program 19</a></td>
   </tr>
+
+  <tr>
+    <td>20</td>
+    <td>Comparison of Time Complexities of Dijkstra’s and BellmanFord Algorithms</td>
+    <td><a href="#program-20-comparison-of-time-complexities-of-dijkstras-and-bellmanford-algorithms">Program 20</a></td>
+  </tr>
+
+  <tr>
+    <td>21</td>
+    <td>Comparison of Time Complexities of Prim’s and Kruskal’s Algorithms</td>
+    <td><a href="#program-21-comparison-of-time-complexities-of-prims-and-kruskals-algorithms">Program 21</a></td>
+  </tr>
+  <tr>
+    <td>22</td>
+    <td>zero/one Knapsack Problem Using Greedy Approach</td>
+    <td><a href="#program-22-zeroone-knapsack-problem-using-greedy-approach">Program 22</a></td>
+  </tr>
+  <tr>
+    <td>23</td>
+    <td>Fractional Knapsack Problem Using Greedy Approach</td>
+    <td><a href="#program-23-Fractional-knapsack-Problem-Using-Greedy-Approach">Program 23</a></td>
+  </tr>
+  <tr>
+    <td>24</td>
+    <td>Dijkstra Algorithm</td>
+    <td><a href="#program-24-dijkstra-algorithm">Program 24</a></td>
+  </tr>
+  <tr>
+    <td>25</td>
+    <td>BellManFord Agorithm</td>
+    <td><a href="#program-25-bellmanford-algorithm">Program 25</a></td>
+  </tr>
+  <tr>
+    <td>26</td>
+    <td>Prim's Algorithm</td>
+    <td><a href="#program-26-prims-algorithm">Program 26</a></td>
+</tr>
+<tr>
+    <td>27</td>
+    <td>Kruskal's Algorithm</td>
+    <td><a href="#program-27-kruskals-algorithm">Program 27</a></td>
+</tr>
+<tr>
+    <td>28</td>
+    <td>Depth First Search (DFS)</td>
+    <td><a href="#program-28-depth-first-search-dfs">Program 28</a></td>
+</tr>
+<tr>
+    <td>29</td>
+    <td>Breadth First Search (BFS)</td>
+    <td><a href="#program-29-breadth-first-search-bfs">Program 29</a></td>
+</tr>
+
 </table>
 
 
@@ -1650,3 +1703,773 @@ E -> A ( 7 )
 ---
 
 <div style="page-break-after: always;"></div>
+
+# Program 20: Comparison of Time Complexities of Dijkstra’s and BellmanFord Algorithms
+
+## Aim
+
+To write a Python program to plot a graph comparing the theoretical time complexities of Dijkstra’s and BellmanFord algorithms using Matplotlib.
+
+
+## Program
+```python
+
+import matplotlib.pyplot as plt
+
+# Number of vertices
+V = [5, 10, 15, 20, 25, 30]
+
+# Assume a dense graph: E = V*(V-1)/2
+E = [v * (v - 1) // 2 for v in V]
+
+# Theoretical time complexity
+dijkstra = [v ** 2 for v in V]       # O(V^2)
+bellman_ford = [v * e for v, e in zip(V, E)]  # O(VE)
+
+# Plot the graph
+plt.plot(V, dijkstra, marker='o',
+         label="Dijkstra O(V^2)")
+
+plt.plot(V, bellman_ford, marker='o',
+         label="Bellman-Ford O(VE)")
+
+plt.xlabel("Number of Vertices (V)")
+plt.ylabel("Theoretical Operations")
+plt.title("Dijkstra vs Bellman-Ford Complexity")
+
+plt.legend()
+plt.grid(True)
+plt.show()
+```
+
+## Sample Output
+
+<img width="638" height="483" alt="image" src="https://github.com/user-attachments/assets/e9a49e9b-a36a-4e80-a1ea-57d927c8fb30" />
+
+[Back to Index](#index)
+
+# Program 21: Comparison of Time Complexities of Prim’s and Kruskal’s Algorithms
+
+## Aim
+
+To write a Python program to plot a graph comparing the theoretical time complexities of Prim’s and Kruskal’s algorithms using Matplotlib.
+
+## Program
+```python
+import matplotlib.pyplot as plt
+import math
+
+# Number of vertices
+V = [5, 10, 15, 20, 25, 30]
+
+# Assume a dense graph: E = V*(V-1)/2
+E = [v * (v - 1) // 2 for v in V]
+
+# Theoretical time complexity
+prim = [v ** 2 for v in V]  # O(V^2)
+kruskal = [e * math.log2(e) for e in E]  # O(E log E)
+
+# Plot the graph
+plt.plot(V, prim, marker='o',
+         label="Prim O(V^2)")
+
+plt.plot(V, kruskal, marker='o',
+         label="Kruskal O(E log E)")
+
+plt.xlabel("Number of Vertices (V)")
+plt.ylabel("Theoretical Operations")
+plt.title("Prim vs Kruskal Complexity")
+
+plt.legend()
+plt.grid(True)
+plt.show()
+```
+
+## Sample Output
+
+<img width="636" height="479" alt="image" src="https://github.com/user-attachments/assets/a6c85f58-417d-499e-acdd-c4712c65b4ed" />
+
+[Back to Index](#index)
+
+# Program 22: zero/one Knapsack Problem Using Greedy Approach
+
+## Aim
+
+Write a Python program to implement the 0/1 Knapsack Problem using the Greedy Approach. The program should calculate the profit-to-weight ratio of each item, sort the items in decreasing order of their ratios, and select items without exceeding the given knapsack capacity. Display the selected items, their total weight, and the total profit.
+
+## Program
+
+```python
+def greedy_knapsack(weights, profits, capacity):
+
+    n = len(weights)
+
+    # Calculate profit/weight ratio
+    items = []
+
+    for i in range(n):
+        ratio = profits[i] / weights[i]
+        items.append((ratio, weights[i], profits[i], i + 1))
+
+    # Sort items in decreasing order of ratio
+    items.sort(key=lambda x: x[0], reverse=True)
+
+    total_profit = 0
+    total_weight = 0
+
+    print("\nSelected Items:")
+
+    for ratio, weight, profit, item_no in items:
+
+        if total_weight + weight <= capacity:
+
+            total_weight += weight
+            total_profit += profit
+
+            print("Item:", item_no,
+                  "Weight:", weight,
+                  "Profit:", profit)
+
+    print("\nTotal Weight:", total_weight)
+    print("Total Profit:", total_profit)
+
+
+#Main Program
+weights = [10, 20, 30]
+profits = [60, 100, 120]
+capacity = 50
+
+greedy_knapsack(weights, profits, capacity)
+
+```
+
+## Sample Output
+
+```text
+Selected Items:
+Item: 1 Weight: 10 Profit: 60
+Item: 2 Weight: 20 Profit: 100
+
+Total Weight: 30
+Total Profit: 160
+```
+
+[Back to Index](#index)
+
+---
+
+<div style="page-break-after: always;"></div>
+
+# Program 23: Fractional Knapsack Problem Using Greedy Approach
+
+## Aim
+
+Write a Python program to implement the Fractional Knapsack Problem using the Greedy Approach. The program should calculate the profit-to-weight ratio of each item, sort the items in decreasing order of their ratios, and select complete or fractional items according to the available knapsack capacity. Display the selected items, fractions taken, total weight, and maximum profit.
+
+## Program
+
+```python
+
+def fractional_knapsack(weights, profits, capacity):
+
+    n = len(weights)
+
+    # Calculate profit/weight ratio
+    items = []
+
+    for i in range(n):
+        ratio = profits[i] / weights[i]
+        items.append((ratio, weights[i], profits[i], i + 1))
+
+    # Sort items by decreasing ratio
+    items.sort(reverse=True)
+
+    total_profit = 0
+    total_weight = 0
+
+    print("\nSelected Items:")
+
+    for ratio, weight, profit, item_no in items:
+
+        if capacity >= weight:
+
+            # Take complete item
+            capacity -= weight
+            total_weight += weight
+            total_profit += profit
+
+            print("Item:", item_no,
+                  "Fraction: 1",
+                  "Profit:", profit)
+
+        else:
+
+            # Take fractional item
+            fraction = capacity / weight
+
+            total_profit += profit * fraction
+            total_weight += capacity
+
+            print("Item:", item_no,
+                  "Fraction:", round(fraction, 2),
+                  "Profit:", round(profit * fraction, 2))
+
+            capacity = 0
+            break
+
+    print("\nTotal Weight:", total_weight)
+    print("Total Profit:", round(total_profit, 2))
+
+
+# Main Program
+n = int(input("Enter number of items: "))
+
+weights = []
+profits = []
+
+for i in range(n):
+    weights.append(float(input("Enter weight: ")))
+    profits.append(float(input("Enter profit: ")))
+
+capacity = float(input("Enter knapsack capacity: "))
+
+fractional_knapsack(weights, profits, capacity)
+
+```
+
+## Sample Output
+
+```text
+Enter number of items: 3
+Enter weight: 10
+Enter profit: 60
+Enter weight: 20
+Enter profit: 100
+Enter weight: 31
+Enter profit: 120
+Enter knapsack capacity: 50
+
+Selected Items:
+Item: 1 Fraction: 1 Profit: 60.0
+Item: 2 Fraction: 1 Profit: 100.0
+Item: 3 Fraction: 0.65 Profit: 77.42
+
+Total Weight: 50.0
+Total Profit: 237.42
+```
+
+[Back to Index](#index)
+
+# Program 24: Dijkstra Algorithm
+
+## Aim
+To implement Dijkstra’s Algorithm using a Graph class and find the shortest distance from a source vertex to all other vertices in a weighted graph.
+
+## Program
+```python
+def dijkstra(graph, start):
+    distances = {node: float('inf') for node in graph}
+    distances[start] = 0
+    visited = set()
+
+    while len(visited) < len(graph):
+        current = min(
+            (node for node in graph if node not in visited),
+            key=lambda node: distances[node]
+        )
+
+        if distances[current] == float('inf'):
+            break
+
+        visited.add(current)
+
+        for neighbor, weight in graph[current]:
+            new_distance = distances[current] + weight
+
+            if new_distance < distances[neighbor]:
+                distances[neighbor] = new_distance
+
+    return distances
+
+
+class Graph:
+    def __init__(self):
+        self.graph = {}
+
+    def add_node(self, node):
+        self.graph[node] = []
+
+    def add_edge(self, u, v, weight):
+        self.graph[u].append((v, weight))
+
+
+g = Graph()
+
+g.add_node("A")
+g.add_node("B")
+g.add_node("C")
+g.add_node("D")
+
+A = "A"
+B = "B"
+C = "C"
+D = "D"
+
+g.add_edge(A, B, 4)
+g.add_edge(A, C, 2)
+g.add_edge(C, B, 1)
+g.add_edge(B, D, 3)
+g.add_edge(C, D, 5)
+
+distance = dijkstra(g.graph, A)
+
+for node, dist in distance.items():
+    print(node, "=", dist)
+```
+## Sample Output
+<img width="103" height="101" alt="image" src="https://github.com/user-attachments/assets/e25c7746-695e-439d-b9ea-2689046c2623" />
+
+[Back to Index](#index)
+
+# Program 25: BellmanFord Algorithm
+## Aim
+To implement BellmanFord Algorithm using a graph and find the shortest distances from a given source vertex to all other vertices in a weighted graph.
+
+## Program
+```python
+class Graph:
+    def __init__(self):
+        self.graph = {}
+
+    def add_node(self, node):
+        self.graph[node] = []
+
+    def add_edge(self, u, v, weight):
+        self.graph[u].append((v, weight))
+
+    def print_graph(self):
+        for node in self.graph:
+            print(node, "->", self.graph[node])
+
+    def bellman_ford(self, start):
+        distance = {node: float('inf') for node in self.graph}
+        distance[start] = 0
+
+        for _ in range(len(self.graph) - 1):
+            for node in self.graph:
+                for neighbor, weight in self.graph[node]:
+                    if distance[node] != float('inf'):
+                        new_distance = distance[node] + weight
+
+                        if new_distance < distance[neighbor]:
+                            distance[neighbor] = new_distance
+
+        return distance
+
+
+# Graph Creation
+g = Graph()
+
+g.add_node("A")
+g.add_node("B")
+g.add_node("C")
+g.add_node("D")
+
+A = "A"
+B = "B"
+C = "C"
+D = "D"
+
+g.add_edge(A, B, 4)
+g.add_edge(A, C, 2)
+g.add_edge(B, C, -3)
+g.add_edge(C, D, 5)
+g.add_edge(B, D, 4)
+
+# Print Graph
+g.print_graph()
+
+# Call Bellman-Ford and Print Distances
+distance = g.bellman_ford(A)
+
+print("\nShortest distances from A:")
+
+for node, dist in distance.items():
+    print(node, "=", dist)
+```
+# Sample Output
+<img width="383" height="221" alt="image" src="https://github.com/user-attachments/assets/c20fe9f9-6e0b-4746-ab44-bb037c56305c" />
+
+[Back to Index](#index)
+
+# Program 26: Prim’s Algorithm
+## Aim
+To implement Prim’s Algorithm using a graph and find the Minimum Spanning Tree (MST) with minimum total cost.
+
+## Program
+```python
+class Node:
+    def __init__(self, data):
+        self.data = data
+        self.neighbors = []
+
+
+class Graph:
+    def __init__(self):
+        self.nodes = []
+
+    def add_node(self, data):
+        node = Node(data)
+        self.nodes.append(node)
+        return node
+
+    def add_edge(self, u, v, weight):
+        u.neighbors.append((v, weight))
+        v.neighbors.append((u, weight))
+
+    # =================================================
+    # PRIM'S ALGORITHM
+    # =================================================
+    def prim(self, source):
+        visited = set()
+        visited.add(source)
+
+        mst = []
+        total_cost = 0
+
+        while len(visited) < len(self.nodes):
+            min_weight = float('inf')
+            selected_edge = None
+
+            # Check all edges from visited nodes
+            for node in visited:
+                for neighbor, weight in node.neighbors:
+                    if neighbor not in visited:
+                        if weight < min_weight:
+                            min_weight = weight
+                            selected_edge = (node, neighbor, weight)
+
+            if selected_edge is None:
+                break
+
+            node1, node2, weight = selected_edge
+
+            mst.append((node1, node2, weight))
+            total_cost += weight
+            visited.add(node2)
+
+        return mst, total_cost
+
+
+# Graph Creation
+g = Graph()
+
+A = g.add_node("A")
+B = g.add_node("B")
+C = g.add_node("C")
+D = g.add_node("D")
+
+g.add_edge(A, B, 4)
+g.add_edge(A, C, 2)
+g.add_edge(B, C, 1)
+g.add_edge(B, D, 3)
+g.add_edge(C, D, 5)
+
+# Call Prim's Algorithm
+mst, cost = g.prim(A)
+
+print("Minimum Spanning Tree:")
+
+for node1, node2, weight in mst:
+    print(node1.data, "-", node2.data, ":", weight)
+
+print("Total Cost =", cost)
+```
+# Sample Output
+<img width="340" height="104" alt="image" src="https://github.com/user-attachments/assets/7cc1047b-ea56-4696-bc8b-98e17bd23152" />
+
+[Back to Index](#index)
+
+# Program 27: Kruskal’s Algorithm
+## Aim
+To implement Kruskal’s Algorithm using a graph and find the Minimum Spanning Tree (MST) with minimum total cost.
+
+## Program
+```python
+class Node:
+    def __init__(self, data):
+        self.data = data
+        self.neighbors = []
+
+
+class Graph:
+    def __init__(self):
+        self.nodes = []
+
+    def add_node(self, data):
+        node = Node(data)
+        self.nodes.append(node)
+        return node
+
+    def add_edge(self, u, v, weight):
+        u.neighbors.append((v, weight))
+        v.neighbors.append((u, weight))
+
+    # =================================================
+    # KRUSKAL'S ALGORITHM
+    # =================================================
+    def kruskal(self):
+        edges = []
+
+        # Collect all edges
+        for node in self.nodes:
+            for neighbor, weight in node.neighbors:
+                # Avoid duplicate edges
+                if self.nodes.index(node) < self.nodes.index(neighbor):
+                    edges.append((weight, node, neighbor))
+
+        # Sort edges by weight
+        edges.sort()
+
+        # Initially every node is its own parent
+        parent = {}
+        for node in self.nodes:
+            parent[node] = node
+
+        # Find root
+        def find(node):
+            if parent[node] != node:
+                parent[node] = find(parent[node])
+            return parent[node]
+
+        # Join two sets
+        def union(node1, node2):
+            root1 = find(node1)
+            root2 = find(node2)
+
+            if root1 != root2:
+                parent[root2] = root1
+                return True
+            return False
+
+        mst = []
+        total_cost = 0
+
+        # Select edges
+        for weight, node1, node2 in edges:
+            if union(node1, node2):
+                mst.append((node1, node2, weight))
+                total_cost += weight
+
+            # MST contains V-1 edges
+            if len(mst) == len(self.nodes) - 1:
+                break
+
+        return mst, total_cost
+
+
+# Graph Creation
+g = Graph()
+
+A = g.add_node("A")
+B = g.add_node("B")
+C = g.add_node("C")
+D = g.add_node("D")
+
+g.add_edge(A, B, 4)
+g.add_edge(A, C, 2)
+g.add_edge(B, C, 1)
+g.add_edge(B, D, 3)
+g.add_edge(C, D, 5)
+
+# Call Kruskal's Algorithm
+mst, cost = g.kruskal()
+
+print("Minimum Spanning Tree:")
+
+for node1, node2, weight in mst:
+    print(node1.data, "-", node2.data, ":", weight)
+
+print("Total Cost =", cost)
+```
+# Sample Output
+<img width="320" height="106" alt="image" src="https://github.com/user-attachments/assets/52f47ee6-439f-4a1c-837e-56677967f8af" />
+
+[Back to Index](#index)
+
+# Program 28: Depth First Search (DFS)
+## Aim
+To implement Depth First Search (DFS) algorithm using a graph and traverse all the vertices starting from a given node.
+
+## Program
+```python
+
+class Node:
+    def __init__(self, data):
+        self.data = data
+        self.neighbors = []
+
+
+class Graph:
+    def __init__(self):
+        self.nodes = []
+
+    def add_node(self, data):
+        node = Node(data)
+        self.nodes.append(node)
+        return node
+
+    def add_edge(self, node1, node2):
+        node1.neighbors.append(node2)
+        node2.neighbors.append(node1)
+
+    def print_graph(self):
+        for node in self.nodes:
+            print(node.data, "->", end=" ")
+            for neighbor in node.neighbors:
+                print(neighbor.data, end=" ")
+            print()
+
+    # DFS Algorithm
+    def DFS(self, start, visited=None):
+        if visited is None:
+            visited = set()
+
+        visited.add(start)
+        print(start.data, end=" ")
+
+        for neighbor in start.neighbors:
+            if neighbor not in visited:
+                self.DFS(neighbor, visited)
+
+
+# Create Graph
+graph = Graph()
+
+A = graph.add_node("A")
+B = graph.add_node("B")
+C = graph.add_node("C")
+D = graph.add_node("D")
+E = graph.add_node("E")
+
+# Add Edges
+graph.add_edge(A, B)
+graph.add_edge(A, C)
+graph.add_edge(B, D)
+graph.add_edge(C, D)
+graph.add_edge(D, E)
+
+# Print Graph
+print("Graph:")
+graph.print_graph()
+
+# DFS Traversal
+print("\nDFS Traversal:")
+graph.DFS(A)
+
+```
+# Sample Output
+```text
+Graph:
+A -> B C
+B -> A D
+C -> A D
+D -> B C E
+E -> D
+
+DFS Traversal:
+A B D C E
+```
+[Back to Index](#index)
+
+# Program 29: Breadth First Search (BFS)
+## Aim
+To implement Breadth First Search (BFS) algorithm using a graph and traverse all the vertices starting from a given node.
+
+## Program
+```python
+
+
+from collections import deque
+
+class Node:
+    def __init__(self, data):
+        self.data = data
+        self.neighbors = []
+
+
+class Graph:
+    def __init__(self):
+        self.nodes = []
+
+    def add_node(self, data):
+        node = Node(data)
+        self.nodes.append(node)
+        return node
+
+    def add_edge(self, node1, node2):
+        node1.neighbors.append(node2)
+        node2.neighbors.append(node1)
+
+    def print_graph(self):
+        for node in self.nodes:
+            print(node.data, "->", end=" ")
+            for neighbor in node.neighbors:
+                print(neighbor.data, end=" ")
+            print()
+
+    # BFS Algorithm
+    def BFS(self, start):
+        visited = set()
+        queue = deque([start])
+
+        visited.add(start)
+
+        while queue:
+            node = queue.popleft()
+            print(node.data, end=" ")
+
+            for neighbor in node.neighbors:
+                if neighbor not in visited:
+                    visited.add(neighbor)
+                    queue.append(neighbor)
+
+
+# Create Graph
+graph = Graph()
+
+A = graph.add_node("A")
+B = graph.add_node("B")
+C = graph.add_node("C")
+D = graph.add_node("D")
+E = graph.add_node("E")
+
+# Add Edges
+graph.add_edge(A, B)
+graph.add_edge(A, C)
+graph.add_edge(B, D)
+graph.add_edge(C, D)
+graph.add_edge(D, E)
+
+# Print Graph
+print("Graph:")
+graph.print_graph()
+
+# BFS Traversal
+print("\nBFS Traversal:")
+graph.BFS(A)
+
+```
+# Sample Output
+```text
+Graph:
+A -> B C
+B -> A D
+C -> A D
+D -> B C E
+E -> D
+
+BFS Traversal:
+A B C D E
+```
+[Back to Index](#index)
